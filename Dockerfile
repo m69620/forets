@@ -13,6 +13,7 @@ FROM nginx:alpine
 COPY --from=build /app/build/web /usr/share/nginx/html
 
 # Configure Nginx to use Railway's PORT env variable
+RUN mkdir -p /etc/nginx/templates
 RUN echo 'server { listen ${PORT}; location / { root /usr/share/nginx/html; try_files $uri $uri/ /index.html; } }' > /etc/nginx/templates/default.conf.template
 
-EXPOSE 8080
+CMD ["nginx", "-g", "daemon off;"]
